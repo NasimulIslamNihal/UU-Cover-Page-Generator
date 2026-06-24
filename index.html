@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uttara University Assignment Cover Page Generator</title>
+    <style>
+        /* Global & Reset Styles */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        /* Screen Input Form Design */
+        .form-container {
+            max-width: 650px;
+            margin: 0 auto 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .form-container h2 {
+            margin-top: 0;
+            color: #003366;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 10px;
+            font-family: Arial, sans-serif;
+        }
+        .form-container h3 {
+            margin: 20px 0 10px 0;
+            color: #333;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            background-color: #003366;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #002244;
+        }
+
+        /* Strict A4 Cover Page Layout */
+        .cover-page {
+            display: none; /* Hidden on screen until generated */
+            width: 210mm;
+            height: 297mm;
+            background: #fff;
+            margin: 0 auto;
+            padding: 25mm 25mm; /* Enhanced safe padding */
+            position: relative;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1); /* Screen boundary preview */
+        }
+
+        /* Content Container (Borders completely removed from here) */
+        .content-frame {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* --- INCREASED FONT SIZES SECTION --- */
+        .university-name {
+            font-size: 34px; /* Increased from 28px */
+            font-weight: bold;
+            color: #003366;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+        
+        .logo-container {
+            margin: 15px auto;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-container img {
+            max-height: 110px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .dept-name {
+            font-size: 22px; /* Increased from 18px */
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 15px;
+            color: #111;
+            letter-spacing: 0.5px;
+        }
+
+        /* Course Info Segment Styling */
+        .course-info {
+            margin-top: 30px;
+            font-size: 18px; /* Increased from 16px */
+            line-height: 1.8;
+            color: #111;
+        }
+        .course-info p {
+            margin: 6px 0;
+        }
+
+        .assignment-heading {
+            font-size: 26px; /* Increased from 22px */
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: underline;
+            margin-top: 45px;
+            color: #000;
+        }
+
+        .assignment-title {
+            font-size: 24px; /* Increased from 20px */
+            font-weight: bold; /* Switched to bold for maximum clarity */
+            margin: 20px auto 0 auto;
+            max-width: 95%;
+            line-height: 1.5;
+            color: #111;
+        }
+
+        /* Information Segments (Table/Flex Grid hybrid for clean alignment) */
+        .info-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 65px;
+            text-align: left;
+        }
+
+        .info-box {
+            width: 46%;
+        }
+
+        .info-box h3 {
+            font-size: 19px; /* Increased from 16px */
+            font-weight: bold;
+            border-bottom: 2px solid #000; /* Made line slightly thicker to match larger font */
+            padding-bottom: 6px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            color: #000;
+        }
+
+        .info-box p {
+            margin: 12px 0;
+            font-size: 17px; /* Increased from 15px */
+            line-height: 1.5;
+            color: #111;
+        }
+
+        .info-box p strong {
+            display: inline-block;
+            width: 75px; /* Widened slightly to account for larger bold text */
+        }
+
+        /* Static alignment for base elements */
+        .footer-date {
+            position: absolute;
+            bottom: 10mm;
+            left: 0;
+            right: 0;
+            font-size: 18px; /* Increased from 15px */
+            text-align: center;
+            color: #111;
+        }
+
+        /* Pure Print Optimization overrides */
+        @media print {
+            @page {
+                size: A4;
+                margin: 0; /* Clear default browser headers/footers */
+            }
+            body {
+                background: none;
+                padding: 0;
+                margin: 0;
+            }
+            .form-container {
+                display: none; /* Strip out input boxes from print layout */
+            }
+            .cover-page {
+                display: block !important;
+                box-shadow: none;
+                page-break-after: always;
+                width: 210mm;
+                height: 297mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Input Box Engine Panel -->
+    <div class="form-container" id="inputForm">
+        <h2>Uttara University Cover Generator</h2>
+        
+        <h3>Academic Program Details</h3>
+        <div class="form-group">
+            <label for="inputDept">Department Name:</label>
+            <input type="text" id="inputDept" placeholder="e.g., Computer Science and Engineering" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="inputCourseTitle">Course Title:</label>
+            <input type="text" id="inputCourseTitle" placeholder="e.g., Database Management Systems" required>
+        </div>
+        <div class="form-group">
+            <label for="inputCourseCode">Course Code:</label>
+            <input type="text" id="inputCourseCode" placeholder="e.g., CSE 3111" required>
+        </div>
+        <div class="form-group">
+            <label for="inputTitle">Assignment Topic/Title:</label>
+            <input type="text" id="inputTitle" placeholder="e.g., ER Diagram and Schema Design" required>
+        </div>
+        
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;">
+        
+        <h3>Submitted By (Student Info)</h3>
+        <div class="form-group">
+            <label for="inputStudentName">Student Name:</label>
+            <input type="text" id="inputStudentName" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+            <label for="inputStudentID">Student ID:</label>
+            <input type="text" id="inputStudentID" placeholder="Your ID" required>
+        </div>
+        <div class="form-group">
+            <label for="inputBatch">Batch:</label>
+            <input type="text" id="inputBatch" placeholder="e.g., 60th" required>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;">
+
+        <h3>Submitted To (Teacher Info)</h3>
+        <div class="form-group">
+            <label for="inputTeacherName">Teacher Name:</label>
+            <input type="text" id="inputTeacherName" placeholder="Teacher's Name" required>
+        </div>
+        <div class="form-group">
+            <label for="inputDesignation">Designation:</label>
+            <input type="text" id="inputDesignation" placeholder="e.g., Senior Lecturer / Professor" required>
+        </div>
+
+        <button onclick="generateCoverPage()">Generate A4 Cover Page</button>
+    </div>
+
+    <!-- The Scaled A4 Matrix Box Template -->
+    <div class="cover-page" id="coverPage">
+        <div class="content-frame">
+            
+            <div class="university-name">Uttara University</div>
+            
+            <div class="logo-container">
+                <img id="displayLogo" src="https://media.licdn.com/dms/image/v2/D4E0BAQG58UM7T2akLQ/company-logo_200_200/company-logo_200_200/0/1689203134830?e=2147483647&v=beta&t=i8NUjq-Rid9zdeIL3XTK74P3sC8ZNF3yBy1qXTmDPMQ" alt="Uttara University Logo">
+            </div>
+
+            <div class="dept-name" id="displayDept">Department of ...</div>
+            
+            <!-- Dynamic Course Information Block -->
+            <div class="course-info">
+                <p><strong>Course Code:</strong> <span id="displayCourseCode">...</span></p>
+                <p><strong>Course Title:</strong> <span id="displayCourseTitle">...</span></p>
+            </div>
+            
+            <div class="assignment-heading">Assignment On</div>
+            <div class="assignment-title" id="displayTitle">Topic Title Name</div>
+
+            <div class="info-container">
+                <!-- Left Hand Side Column -->
+                <div class="info-box">
+                    <h3>Submitted To:</h3>
+                    <p><strong>Name:</strong> <span id="displayTeacherName">...</span></p>
+                    <p><strong>Desig:</strong> <span id="displayDesignation">...</span></p>
+                    <p>Uttara University</p>
+                </div>
+
+                <!-- Right Hand Side Column -->
+                <div class="info-box">
+                    <h3>Submitted By:</h3>
+                    <p><strong>Name:</strong> <span id="displayStudentName">...</span></p>
+                    <p><strong>ID:</strong> <span id="displayStudentID">...</span></p>
+                    <p><strong>Batch:</strong> <span id="displayBatch">...</span></p>
+                </div>
+            </div>
+
+            <div class="footer-date">
+                <strong>Date of Submission:</strong> <span id="displayDate">...</span>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        function generateCoverPage() {
+            // Processing inputs
+            const dept = document.getElementById('inputDept').value;
+          
+            const courseTitle = document.getElementById('inputCourseTitle').value;
+              const courseCode = document.getElementById('inputCourseCode').value;
+            const title = document.getElementById('inputTitle').value;
+            const studentName = document.getElementById('inputStudentName').value;
+            const studentID = document.getElementById('inputStudentID').value;
+            const batch = document.getElementById('inputBatch').value;
+            const teacherName = document.getElementById('inputTeacherName').value;
+            const designation = document.getElementById('inputDesignation').value;
+
+            // Form validation
+            if (!dept || !courseCode || !courseTitle || !title || !studentName || !studentID || !batch || !teacherName || !designation) {
+                alert("Please fill out all input parameters before layout generation.");
+                return;
+            }
+
+            // Transferring variables into strict A4 DOM positions
+            document.getElementById('displayDept').innerText = "Department of " + dept;
+           
+            document.getElementById('displayCourseTitle').innerText = courseTitle;
+             document.getElementById('displayCourseCode').innerText = courseCode;
+            document.getElementById('displayTitle').innerText = `"${title}"`;
+            document.getElementById('displayStudentName').innerText = studentName;
+            document.getElementById('displayStudentID').innerText = studentID;
+            document.getElementById('displayBatch').innerText = batch;
+            document.getElementById('displayTeacherName').innerText = teacherName;
+            document.getElementById('displayDesignation').innerText = designation;
+
+            // Generate System Date Configuration
+            const today = new Date();
+            const configuration = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('displayDate').innerText = today.toLocaleDateString("en-US", configuration);
+
+            // Execute display viewport transformation
+            document.getElementById('coverPage').style.display = 'block';
+
+            // Open System Hardware Print Subroutine
+            window.print();
+        }
+    </script>
+</body>
+</html>
